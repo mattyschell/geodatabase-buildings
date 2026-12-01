@@ -15,6 +15,7 @@ ARCHIVE_EXCLUDED_FIELDS = (
     'addressable',
     'status',
     'condo_flags',
+    'se_anno_cad_data',
 )
 
 
@@ -33,7 +34,7 @@ if __name__ == '__main__':
         description='Export a feature class snapshot at midnight UTC.')
     parser.add_argument('featureclass', help='For example, BLDG.BUILDING_HISTORIC')
     parser.add_argument('snapshotdate', help='Snapshot date in YYYYMMDD format')
-    parser.add_argument('outputdir', help='Existing output directory')
+    parser.add_argument('outputdir', help='Existing output folder or file geodatabase (.gdb)')
     args = parser.parse_args()
 
     logdir = Path(os.environ['TARGETLOGDIR'])
@@ -49,4 +50,4 @@ if __name__ == '__main__':
         raise
 
     logging.info('Successfully exported %s', output)
-    print(output)
+    print('Archive export complete. Output: {}'.format(output))

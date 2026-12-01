@@ -57,16 +57,22 @@ The inputs to fetch_building_archive.py are
 
 1. Featureclass
 2. Snapshot date in YYYYMMDD format (snapshot will be at midnight UTC; future UTC dates are rejected)
-3. Existing output directory
+3. Existing output folder or file geodatabase (*.gdb)
 
 The output will be named like FEATURECLASS_YYYYMMDD.shp, without the owner
 prefix (for example, BUILDING_HISTORIC_20260101.shp). Existing output is not
 overwritten.
 
+For a file geodatabase destination, the output is a feature class named
+FEATURECLASS_YYYYMMDD (for example, BUILDING_HISTORIC_20260101), with full
+column names rather than shapefile truncation. Set OUTPUTDIR to an existing
+file geodatabase, such as `C:\Temp\building_archive.gdb`. The same field
+exclusions and empty-output checks apply to both formats.
+
 The source must have geodatabase archiving enabled and retained history for the
 requested date. Native attributes and projection are retained, subject to shapefile limitations (including 10-character field names, loss of time components in date fields, and limited null support). It does not reproduce NYC Open Data's schema or WGS84 projection.
 
-Archives exclude defunct columns `last_edited_user`, `created_user`, `addressable`, `status`, and `condo_flags`. Names are matched case-insensitively against source fields
+Archives exclude defunct columns `last_edited_user`, `created_user`, `addressable`, `status`, and `condo_flags`. The column `se_anno_cad_data` is also excluded from all archives. Names are matched case-insensitively against source fields
 before shapefile field-name truncation; missing columns are ignored.
 `alteration_year` is also excluded from BUILDING archives but retained in
 BUILDING_HISTORIC archives.
