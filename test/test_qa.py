@@ -97,6 +97,22 @@ class QaTestCase(unittest.TestCase):
         with self.assertRaises(ValueError):
             qa.fetchsql('not_a_real_check', 'building')
 
+    def test_fetchsql_duplicate_bin_reports_editor(self):
+
+        qa = self.import_qa_module()
+
+        for fcname in ('building', 'building_historic'):
+            with self.subTest(fcname=fcname):
+                sql = qa.fetchsql('duplicate bin', fcname)
+
+                self.assertIn(
+                    "'DOITT_ID ' || a.doitt_id || ' | "
+                    "BIN ' || a.bin || ' | "
+                    "' || a.last_edited_user || ' | "
+                    "' || to_char(a.last_edited_date, 'Day Mon DD YYYY') ",
+                    sql)
+                self.assertEqual(sql.count('from {0}_evw'.format(fcname)), 2)
+
     def test_fetchsql_building_double_demolished_requires_historic(self):
 
         qa = self.import_qa_module()

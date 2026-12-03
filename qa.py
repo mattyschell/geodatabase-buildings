@@ -86,17 +86,17 @@ def fetchsql(whichsql
             "select "
             "'DOITT_ID ' || a.{0} || ' | "
             "BIN ' || a.bin || ' | "
-            "' || a.{0} || ' | "
-            "' || {1} "
-            "from {2} a "
+            "' || a.{1} || ' | "
+            "' || {2} "
+            "from {3} a "
             "inner join "
             "   (select bin "
-            "    from {2} "
+            "    from {3} "
             "    group by bin "
             "    having count(*) >= 2) dups "
             "on dups.bin = a.bin "
             "where a.bin not in (1000000,2000000,3000000,4000000,5000000) "
-        ).format(synthetickey, flag4date, versionedview)
+        ).format(synthetickey, flag4, flag4date, versionedview)
 
     elif whichsql == 'construction_year' \
     or   whichsql == 'demolition_year' \
